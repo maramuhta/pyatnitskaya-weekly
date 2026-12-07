@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yoga Space — Пятницкая · Результаты</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#5c6937;--g2:#4a5429;--o:#f0803b;--b:#cae7fb;
+  --bg:#fdf6f0;--light:#f0eae4;--peach:#fde6d9;
+  --sage:#aeb49c;--muted:#a5a09d;--pu:#9b89c4;
+  --white:#fff;--border:rgba(92,105,55,0.12);
+}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--g);min-height:100vh}
+/* Header */
+.hd{background:var(--g);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:2px solid var(--o)}
+.hd-logo{display:flex;align-items:center;gap:10px}
+.hd-logo svg{width:30px;height:30px;flex-shrink:0}
+.hd-name{font-weight:300;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--bg)}
+.hd-sub{font-size:11px;color:rgba(253,246,240,.55);letter-spacing:.05em;margin-top:1px}
+.hd-badge{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--bg);border:1px solid rgba(253,246,240,.3);border-radius:20px;padding:4px 14px}
+/* Month nav */
+.mnav{background:var(--g2);padding:8px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:55px;z-index:199}
+.mnav-label{font-size:10px;font-weight:500;color:rgba(253,246,240,.4);letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.mbtn{padding:4px 16px;border-radius:20px;border:1px solid rgba(253,246,240,.2);background:transparent;color:rgba(253,246,240,.6);font-family:'Jost',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s}
+.mbtn.active{background:var(--o);color:#fff;border-color:var(--o)}.mbtn.empty{opacity:.4}
+/* Section nav */
+.snav{background:var(--white);border-bottom:1px solid var(--border);padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:97px;z-index:198;box-shadow:0 1px 6px rgba(92,105,55,.06)}
+.sbtn{padding:6px 18px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--g);font-family:'Jost',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s}
+.sbtn:hover{background:var(--bg);border-color:var(--g)}.sbtn.active{background:var(--o);color:#fff;border-color:var(--o)}
+/* Layout */
+.main{padding:28px 28px 60px;max-width:1200px;margin:0 auto}
+.mpane{display:none}.mpane.active{display:block}
+.sec{display:none}.sec.active{display:block}
+/* Eyebrow */
+.eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:24px}
+.card{background:var(--white);border-radius:14px;padding:16px 18px;border:1px solid var(--border);border-top:3px solid var(--g);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}.card.orange{border-top-color:var(--o)}.card.blue{border-top-color:var(--b)}.card.purple{border-top-color:var(--pu)}.card.sage{border-top-color:var(--sage)}
+.card-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:7px}
+.card-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--g);line-height:1}
+.card-val.sm{font-size:18px}.card-val.orange{color:var(--o)}.card-val.blue{color:#6ab4d8}.card-val.purple{color:var(--pu)}
+.card-sub{font-size:11px;color:var(--muted);margin-top:5px}
+/* Panels */
+.panel{background:var(--white);border-radius:16px;padding:22px 24px;border:1px solid var(--border);margin-bottom:20px}
+.panel h3{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--g);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.panel h3::before{content:'';display:block;width:3px;height:18px;background:var(--o);border-radius:2px;flex-shrink:0}
+.panel-sub{font-size:11px;color:var(--muted);letter-spacing:.04em;margin-bottom:16px;padding-left:13px}
+.chart-h{position:relative;height:300px}.chart-h.sm{height:240px}.chart-h.xs{height:200px}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+@media(max-width:700px){.chart-row{grid-template-columns:1fr}}
+/* Legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;padding-left:13px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+/* Tables */
+.twrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--g)}
+thead th{padding:10px 12px;text-align:left;color:#fff;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+thead th.r{text-align:right}
+tbody tr{border-bottom:1px solid var(--light);transition:background .12s}
+tbody tr:hover{background:var(--bg)}
+tbody tr:nth-child(even){background:var(--bg)}
+td{padding:10px 12px;vertical-align:middle}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+.tfoot{background:var(--peach)!important;font-weight:700;border-top:2px solid var(--border)}
+/* Mini bar */
+.mbar{display:flex;align-items:center;gap:7px;min-width:110px}
+.mbar-bg{flex:1;height:6px;background:var(--light);border-radius:3px;overflow:hidden}
+.mbar-fill{height:100%;border-radius:3px;background:var(--g)}.mbar-fill.o{background:var(--o)}
+.mbar-val{font-size:12px;font-weight:500;white-space:nowrap;min-width:64px;text-align:right}
+/* Badges */
+.bx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-size:11px;font-weight:700}
+.b1{background:#FFD700;color:#7a5000}.b2{background:#d8d8d8;color:#555}.b3{background:#c8956a;color:#fff}.bn{background:var(--light);color:var(--muted)}
+/* Plan pill */
+.pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:10px;font-size:10.5px;font-weight:600}
+.pill-ok{background:#e8f0d8;color:var(--g)}.pill-warn{background:var(--peach);color:var(--o)}.pill-bad{background:#fce8e8;color:#c0522a}
+/* Visit view toggle */
+.vbtn{padding:5px 14px;border-radius:16px;border:1px solid var(--border);background:var(--bg);color:var(--g);font-family:'Jost',sans-serif;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s}
+.week-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.wtab{padding:5px 14px;border-radius:20px;border:1px solid var(--green-20,rgba(92,105,55,.2));background:transparent;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;color:var(--g);cursor:pointer;transition:all .15s;letter-spacing:.02em;}
+.wtab.active,.wtab:hover{background:var(--g);color:#fff;border-color:var(--g);}
+.vbtn:hover{border-color:var(--g)}.vbtn.active{background:var(--g);color:#fff;border-color:var(--g)}
+/* Empty */
+.empty{display:flex;flex-direction:column;align-items:center;padding:80px 24px;text-align:center;color:var(--muted)}
+.empty-icon{font-size:2.5rem;margin-bottom:16px;opacity:.35}
+.empty-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--sage);margin-bottom:8px}
+.empty-sub{font-size:13px;color:var(--muted)}
+/* Decorative */
+.deco{position:fixed;border-radius:50%;border:1px solid rgba(92,105,55,.07);pointer-events:none;z-index:0}
+.d1{width:700px;height:700px;top:-300px;right:-200px}.d2{width:500px;height:220px;bottom:100px;left:-150px;transform:rotate(-15deg)}
+/* Товары · категории accordion */
+.tc-admin{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.tc-admin-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg)}
+.tc-admin-name{font-weight:600;font-size:13px;color:var(--g);flex:1}
+.tc-admin-tot{font-size:13px;color:var(--o);font-variant-numeric:tabular-nums}
+.tc-cats{display:block;padding:4px 14px 10px}
+.tc-cat-row{margin-top:5px}
+.tc-cat-hd{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--light);border-radius:7px;cursor:pointer;font-size:12px;user-select:none}
+.tc-cat-name{flex:1;color:var(--g);font-weight:500}
+.tc-cat-amt{color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.7}
+.tc-cat-arr{font-size:9px;color:var(--muted);transition:transform .15s;display:inline-block}
+.tc-items{display:none;padding:2px 0 0}
+.tc-items.open{display:block}
+.tc-item{display:flex;justify-content:space-between;font-size:11.5px;padding:3px 10px;color:var(--g)}
+.tc-item:nth-child(even){background:var(--bg)}
+.tc-item-name{flex:1;padding-right:12px}
+.tc-item-sum{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head><body><header class="hd">
+<div class="hd-logo">
+<svg fill="none" viewbox="0 0 30 30"><ellipse cx="15" cy="15" rx="9.5" ry="9.5" stroke="#fdf6f0" stroke-width="1.1"></ellipse><ellipse cx="15" cy="15" rx="13.5" ry="5.5" stroke="#fdf6f0" stroke-width="1.1" transform="rotate(-24 15 15)"></ellipse></svg>
+<div><div class="hd-name">Yoga Space · Пятницкая</div><div class="hd-sub">обновлено 7 дек 2026</div></div>
+</div>
+<div class="hd-badge" id="hd-badge">2026</div>
+</header><nav class="mnav"><span class="mnav-label">Период</span><button class="mbtn" onclick="period=0;refresh()">Ноябрь (26–29)</button><button class="mbtn" onclick="period=1;refresh()">Неделя 30.11–06.12</button><button class="mbtn active" onclick="period=2;refresh()">Обе недели</button></nav><nav class="snav"><button class="sbtn active" onclick="section='sales';refresh()">Продажи</button><button class="sbtn" onclick="section='visits';refresh()">Посещения и конверсия</button><button class="sbtn" onclick="section='admins';refresh()">Администраторы</button><button class="sbtn" onclick="section='pre';refresh()">Предпродажи</button><button class="sbtn" onclick="section='guests';refresh()">Работа с пробными</button></nav><main class="main"><div class="mpane active" id="month-aug">
+<!-- АВГ · Продажи -->
+<div class="sec active" id="py-sec-sales">
+<p class="eyebrow"></p>
+<div class="cards">
+<div class="card"><div class="card-lbl">Итого за период</div><div class="card-val" id="pys-total">—</div><div class="card-sub"></div></div>
+<div class="card"><div class="card-lbl">Услуги</div><div class="card-val" id="pys-abon">—</div><div class="card-sub"></div></div>
+<div class="card orange"><div class="card-lbl">Товары</div><div class="card-val orange" id="pys-tovar">—</div><div class="card-sub"></div></div>
+</div>
+<div class="panel">
+<h3>Продажи по неделям</h3><div class="panel-sub"></div>
+<div class="chart-h"><canvas id="chartPyWeekly"></canvas></div>
+<div class="legend">
+<div class="leg"><div class="leg-dot" style="background:var(--g)"></div>Услуги</div>
+<div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Товары</div>
+</div>
+</div>
+<div class="panel">
+<h3>Детализация по неделям</h3><div class="panel-sub"></div>
+<div class="twrap"><table>
+<thead><tr><th>Неделя</th><th class="r">Услуги</th><th class="r">Товары</th><th class="r">Итого</th><th class="r">Накоплено</th><th class="r">Посещения</th></tr></thead>
+<tbody id="pyWeekTable"></tbody>
+</table></div>
+</div>
+<div class="chart-row">
+<div class="panel" style="margin-bottom:0">
+<h3>Услуги по времени</h3><div class="panel-sub">Будни: до 15:30 / с 15:30 · выходные целиком. Оплаты с учётом возвратов.</div>
+<div class="chart-h sm"><canvas id="chartPyAbonCats"></canvas></div>
+
+</div>
+<div class="panel" style="margin-bottom:0">
+<h3>Товары по времени</h3><div class="panel-sub">Будни: до 15:30 / с 15:30 · выходные целиком. Оплаты с учётом возвратов. Не уточнено: 1-я неделя — нет времени; 2-я — интервал 15:00–15:59.</div>
+<div class="chart-h sm"><canvas id="chartPyTovarCats"></canvas></div>
+</div>
+</div>
+<div class="panel">
+<h3>Детализация по категориям</h3><div class="panel-sub"></div>
+<div class="twrap"><table id="pyCatsTable">
+<thead><tr><th>Категория</th><th>26–29 ноя</th><th>30 ноя–6 дек</th><th>Итого</th></tr></thead>
+<tbody id="pyCatsTableBody"></tbody>
+</table></div>
+</div>
+</div>
+<!-- АВГ · Посещения и конверсия -->
+<div class="sec" id="py-sec-visits">
+<p class="eyebrow"></p>
+<div class="cards">
+<div class="card blue"><div class="card-lbl">Всего посещений</div><div class="card-val blue" id="pyv-total">—</div><div class="card-sub"></div></div>
+<div class="card blue"><div class="card-lbl">Пробные гости</div><div class="card-val blue" id="pyv-first-month">—</div><div class="card-sub"></div></div>
+<div class="card purple"><div class="card-lbl">Продано First</div><div class="card-val purple" id="pyv-first-sold">—</div><div class="card-sub"></div></div>
+<div class="card orange"><div class="card-lbl">Продано абонементов по скидке «Открытие»</div><div class="card-val orange" id="pyv-opening-sold">—</div><div class="card-sub">По именной сверке покупок после пробного</div></div>
+<div class="card"><div class="card-lbl">Конверсия First</div><div class="card-val" id="pyv-conv">—</div><div class="card-sub"></div></div>
+<div class="card"><div class="card-lbl">Конверсия «Открытие»</div><div class="card-val" id="pyv-opening-conv">—</div><div class="card-sub" id="pyv-opening-sub"></div></div>
+</div>
+<div class="panel" id="visitsPanelPy">
+<h3>Посещения — детализация</h3>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding-left:13px">
+<button class="vbtn active" onclick="switchVisitView('py','weeks',this)">По неделям</button>
+<button class="vbtn" onclick="switchVisitView('py','days',this)">По дням недели</button>
+<button class="vbtn" onclick="switchVisitView('py','hours',this)">По часам</button>
+</div>
+<div class="chart-h" id="visitChartWrapPy"><canvas id="chartPyVisits"></canvas></div>
+<div class="legend" id="visitLegendPy">
+<div class="leg"><div class="leg-dot" style="background:var(--b)"></div>Утро до 15:30</div>
+<div class="leg"><div class="leg-dot" style="background:#aeb49c"></div>Выходные</div>
+<div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Вечер 15:30+</div>
+<div class="leg"><div class="leg-dot" style="background:rgba(202,231,251,.7)"></div>Данных нет</div>
+<div class="leg"><div class="leg-dot" style="background:var(--g);border-radius:50%"></div>Первые посещения (линия)</div>
+</div>
+</div>
+<div class="panel">
+<h3>Детализация по неделям</h3><div class="panel-sub"></div>
+<div class="twrap"><table>
+<thead><tr><th>Неделя</th><th class="r">Всего</th><th class="r">Динамика</th><th class="r">Первые посещения</th><th class="r">%</th></tr></thead>
+<tbody id="pyVisitTable"></tbody>
+</table></div>
+</div>
+<div class="panel">
+<h3>Первые посещения и покупки First</h3><div class="panel-sub"></div>
+<div class="chart-h"><canvas id="chartPyTrialWeeks"></canvas></div>
+<div class="legend">
+<div class="leg"><div class="leg-dot" style="background:var(--pu)"></div>Первые посещения</div>
+<div class="leg"><div class="leg-dot" style="background:var(--o);height:3px;border-radius:0;width:16px"></div>% конверсии</div>
+</div>
+</div>
+<div class="panel">
+<h3>First — разрез по абонементам</h3><div class="panel-sub"></div>
+<div style="position:relative;height:360px;width:100%"><canvas id="chartPyTrialPie2"></canvas></div>
+<div id="pyTrialPieLegend2"></div>
+</div>
+<canvas id="chartPyTrialPie" style="display:none"></canvas>
+<div id="pyTrialPieLegend" style="display:none"></div>
+</div>
+<!-- АВГ · Администраторы -->
+<div class="sec" id="py-sec-admins">
+<p class="eyebrow"></p>
+<div class="cards">
+<div class="card"><div class="card-lbl">Всего продаж</div><div class="card-val" id="pya-total">—</div><div class="card-sub" id="pya-week-label"></div></div>
+<div class="card"><div class="card-lbl">Услуги</div><div class="card-val" id="pya-abon">—</div><div class="card-sub"></div></div>
+<div class="card orange"><div class="card-lbl">Товары</div><div class="card-val orange" id="pya-tovar">—</div><div class="card-sub"></div></div>
+<div class="card blue"><div class="card-lbl">Среднее в смену</div><div class="card-val blue" id="pya-avg">—</div><div class="card-sub"></div></div>
+<div class="card"><div class="card-lbl">Лидер</div><div class="card-val sm" id="pya-leader">—</div><div class="card-sub" id="pya-leader-val"></div></div>
+<div class="card purple"><div class="card-lbl">Продажи First</div><div class="card-val purple" id="pya-new">—</div><div class="card-sub" id="pya-new-rub"></div></div>
+<div class="card orange"><div class="card-lbl">Ср. чек новичка</div><div class="card-val orange" id="pya-new-avg">—</div><div class="card-sub"></div></div>
+</div>
+<div class="week-tabs" id="pyAdminWeekTabs"></div>
+<div class="panel">
+<h3>Детализация</h3><div class="panel-sub" id="pyAdminWeekLabel"></div>
+<div class="twrap"><table>
+<thead><tr><th style="width:32px">#</th><th>Администратор</th><th class="r">Абонементы</th><th class="r">Товары</th><th class="r">Итого</th><th class="r">Утро</th><th class="r">Вечер</th><th class="r">Всего смен</th><th class="r">Пробных, итого</th><th class="r">В смену</th><th class="r">First, шт.</th><th class="r">Новым, руб.</th></tr></thead>
+<tbody id="pyAdminTable"></tbody>
+</table></div>
+</div>
+<div class="panel">
+<h3>Услуги и товары по администраторам</h3><div class="panel-sub" id="pyAdminChartLabel"></div>
+<div class="chart-h"><canvas id="chartPyAdmins"></canvas></div>
+<div class="legend">
+<div class="leg"><div class="leg-dot" style="background:var(--g)"></div>Услуги</div>
+<div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Товары</div>
+</div>
+</div>
+<div class="panel">
+<h3>Продажи новичкам — First 20%</h3><div class="panel-sub">Скидка First 20% · количество из отчёта скидок, оплаты из отчёта продаж; онлайн отдельно.</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:1;min-width:260px;position:relative;height:200px"><canvas id="chartPyNewbies"></canvas></div>
+<div id="pyNewbiesLegend" style="flex:1;min-width:200px;font-size:12px;line-height:2.1;align-self:center"></div>
+</div>
+<div id="pyNewbiesTypes" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--light);display:none"></div>
+</div>
+<div class="panel" id="pyTovarCatsPanel">
+<h3>Товары · категории</h3>
+<div class="panel-sub" id="pyTovarCatsLabel"></div>
+<div class="chart-h" style="height:300px"><canvas id="chartPyGoodsCats"></canvas></div><div class="legend" id="pyGoodsLegend"></div><div id="pyTovarCatsBody" style="margin-top:22px"></div>
+</div>
+<div class="panel">
+<h3>Конверсия пробных гостей по администраторам</h3><div class="panel-sub" id="pyFirstDayLabel"></div>
+<div class="twrap"><table>
+<thead><tr><th>Администратор</th><th>Смены</th><th>Пробные гости</th><th>Купили после</th><th>Конверсия после</th><th>Сумма в рублях</th></tr></thead>
+<tbody id="pyFirstDayTable"></tbody>
+</table></div>
+<button class="wtab" id="trialGuestLink" style="margin-top:12px">Открыть именной список гостей</button></div>
+
+</div>
+</div><div class="sec" id="py-sec-pre"><div id="prebody"></div></div><div class="sec" id="py-sec-guests"><div id="guestbody"></div></div></main><script>const D={"weeks": [{"total": 268132.85, "cats": [{"name": "Пакеты услуг", "v": 248379.35, "items": [["Разовые", 91, 85837.35], ["Абонементы на групповые занятия", 14, 150902], ["Абонемента корпоративные", 11, 0], ["Абонементы на майсор классы", 1, 8640], ["Аренда", 1, 3000]]}, {"name": "Товары", "v": 14753.5, "items": [["Еда и напитки", 8, 2026], ["YS5 аренда ячейки (30 дней)", 5, 2500], ["Для дома", 2, 3380], ["Мерч Yoga Space", 2, 3997.5], ["Аксессуары", 1, 750], ["Одежда", 1, 2100]]}, {"name": "Подарочные сертификаты", "v": 5000, "items": [["Сертификат на сумму (Пятницкая)", 1, 5000]]}], "subs": [["5 занятий (П)", 6, 37500], ["10 занятий (П)", 5, 51152], ["20 занятий (П)", 3, 62250], ["Безлимитный Майсор 1 мес. - УТРО (П)", 1, 8640]], "days": {"26.11": [61, 2, 7], "27.11": [37, 1, 5], "28.11": [48, 19, 0], "29.11": [88, 19, 4]}, "hours": {"6": 10, "8": 10, "10": 21, "11": 5, "12": 53, "14": 37, "16": 16, "17": 14, "18": 24, "19": 26, "20": 18}, "first": [["Служебный пользователь API (не удалять!)", "10 занятий (П)", 11120, 2224], ["Служебный пользователь API (не удалять!)", "10 занятий (П)", 11120, 2224]], "admins": [["Васильева Александра", 24000, 2540, 4], ["Mobifitness", 750, 0, 0], ["Захарова Ксения", 17120, 2100, 2], ["Плотникова Анастасия", 6000, 5951.5, 1], ["Служебный пользователь API (не удалять!)", 71832, 0, 6], ["Антропова Вероника", 19920, 1590, 1], ["Лоскутова Елизавета", 19920, 2130, 1], ["Чернова Екатерина", 0, 442.0, 0]]}, {"total": 615554.75, "cats": [{"name": "Пакеты услуг", "v": 570108, "items": [["Разовые", 175, 179300], ["Абонементы на групповые занятия", 37, 356808], ["Абонемента корпоративные", 28, 0], ["Аренда", 3, 6000], ["Абонементы на индивидуальные занятия", 2, 28000]]}, {"name": "Товары", "v": 45446.75, "items": [["YS5 аренда ячейки (30 дней)", 22, 11000], ["Еда и напитки", 20, 3389.25], ["Для дома", 5, 5007.5], ["Ковры", 2, 16800], ["Мерч Yoga Space", 2, 8000], ["Аксессуары", 1, 750], ["Одежда", 1, 500]]}], "subs": [["5 занятий (П)", 21, 126638], ["20 занятий (П)", 4, 79680], ["10 занятий (Д+М+П) (П)", 3, 40890], ["10 занятий (П)", 3, 33360], ["20 занятий (Д+М+П) (П)", 2, 45760], ["5 занятий (Все студии) (П)", 1, 7600], ["5 занятий (Д+М+П) (П)", 1, 6880], ["5 занятий Пятницкая (Б)", 1, 0], ["Безлимитное посещение 1 месяц (П)", 1, 16000]], "days": {"30.11": [36, 0, 6], "01.12": [55, 3, 10], "02.12": [76, 5, 10], "03.12": [79, 7, 14], "04.12": [46, 2, 6], "05.12": [83, 20, 0], "06.12": [114, 23, 8]}, "hours": {"6": 25, "8": 12, "9": 1, "10": 37, "11": 4, "12": 55, "14": 97, "15": 1, "16": 28, "17": 40, "18": 47, "19": 73, "20": 69}, "first": [["Захарова Ксения", "10 занятий (Д+М+П) (П)", 12720, 3180], ["Захарова Ксения", "20 занятий (Д+М+П) (П)", 22880, 5720], ["Кормилицына Анна", "5 занятий (Все студии) (П)", 7600, 1900], ["Кормилицына Анна", "20 занятий (Д+М+П) (П)", 22880, 5720], ["Солодовникова Анастасия", "5 занятий (Д+М+П) (П)", 6880, 1720]], "admins": [["Кормилицына Анна", 138730, 23668, 11], ["Сидякина Виктория Алексеевна", 49920, 1215.5, 7], ["Служебный пользователь API (не удалять!)", 71678, 0, 7], ["Лоскутова Елизавета", 36000, 14719.75, 6], ["Захарова Ксения", 41600, 500, 3], ["Mobifitness", 12000, 0, 2], ["Солодовникова Анастасия", 6880, 4843.5, 1]]}], "pre": {"total": [527, 5552695.69], "months": [["2026-10", 218, 2078294.64], ["2026-11", 308, 3474401.0500000003]], "weeks": [["2026-09-28", 0, 0], ["2026-10-05", 88, 856649.89], ["2026-10-12", 51, 427436], ["2026-10-19", 41, 460059.25], ["2026-10-26", 45, 420879.5], ["2026-11-02", 54, 548774.25], ["2026-11-09", 73, 1140732.3], ["2026-11-16", 130, 1320598.5], ["2026-11-23", 44, 377566]], "products": [["10 занятий (П)", 146, 1424282.75], ["10 индивидуальных занятий (1.5 часа) П", 1, 62000], ["20 занятий (П)", 115, 2001309.19], ["5 занятий (П)", 216, 1120483.75], ["Безлимитное посещение 1 месяц (П)", 13, 182000], ["Безлимитное посещение 12 месяцев (П)", 5, 448000], ["Безлимитное посещение 3 месяца (П)", 2, 69300], ["Безлимитное посещение 6 месяцев (П)", 1, 64400], ["Безлимитный Майсор 1 мес. - УТРО (П)", 3, 25920], ["Безлимитный Майсор 3 мес. - УТРО (П)", 6, 141600], ["Частные мероприятия", 1, 0]]}};const G=[["26.11 12:00", "Настя П", "Гуща Анна", "+7 (916) 5252515", "Не найдено", "", 0, "", 1, "26.11 12:00"], ["26.11 12:00", "Настя П", "Платонова Наталья", "9296761916", "Не найдено", "", 0, "", 1, "26.11 12:00"], ["26.11 17:30", "Лиза", "Байкенова Камила", "+7 (918) 0114206", "Не найдено", "", 0, "", 1, "26.11 17:30"], ["26.11 19:00", "Лиза", "Арюкова Элина", "+7 (903) 5057240", "Не найдено", "", 0, "", 1, "26.11 19:00"], ["26.11 19:00", "Лиза", "Каймакова Татьяна Николаевна", "+7 (977) 7662990", "Не найдено", "", 0, "", 1, "26.11 19:00"], ["26.11 19:00", "Лиза", "Кашинцева Ксения", "+7 (964) 7011882", "Не найдено", "", 0, "", 1, "26.11 19:00"], ["26.11 19:00", "Лиза", "Киселева Александра", "+7 (977) 5802278", "Не найдено", "", 0, "", 1, "26.11 19:00"], ["26.11 19:00", "Лиза", "Светлакова Анна", "+7 (916) 4565666", "Не найдено", "", 0, "", 1, "26.11 19:00"], ["26.11 20:30", "Лиза", "Шевченко Анна", "+7 (999) 6924881", "Не найдено", "", 0, "", 1, "26.11 20:30"], ["27.11 11:00", "Саша", "Алешко Борислав", "+7 (967) 0893552", "Не найдено", "", 0, "", 1, "27.11 11:00"], ["27.11 17:30", "Ксюша", "Алескерова Мария", "+7 (915) 2423777", "Не найдено", "", 0, "", 1, "27.11 17:30"], ["27.11 19:00", "Ксюша", "Гончаренко Вероника Сергеевна", "+7 (918) 0217175", "Не найдено", "", 0, "", 1, "27.11 19:00"], ["27.11 19:00", "Ксюша", "Нигаматулина Алина, 9776611037", "+7 (906) 3671493", "Не найдено", "", 0, "", 1, "27.11 19:00"], ["27.11 20:15", "Ксюша", "Ломова Арина Игоревна", "+7 (965) 3519828", "Не найдено", "", 0, "", 1, "27.11 20:15"], ["27.11 20:15", "Ксюша", "Уткинa Татьяна", "+7 (910) 0196388", "Не найдено", "", 0, "", 1, "27.11 20:15"], ["28.11 10:30", "Саша", "Матюшева Маринэ", "+7 (910) 4411888", "Не найдено", "", 0, "", 1, "28.11 10:30"], ["28.11 10:30", "Саша", "Ситников Тимур", "+7 (962) 9236000", "Не найдено", "", 0, "", 1, "28.11 10:30"], ["28.11 12:00", "Саша", "Бичурина Эмилия", "+7 (903) 5684734", "Не найдено", "", 0, "", 1, "28.11 12:00"], ["28.11 12:00", "Саша", "Макарова Екатерина Евгеньевна", "+7 (906) 0791082", "Не найдено", "", 0, "", 1, "28.11 12:00"], ["28.11 12:00", "Саша", "Пинигина Наталья", "+7 (925) 4505939", "Не найдено", "", 0, "", 1, "28.11 12:00"], ["28.11 12:30", "Саша", "Посребетьева Анастасия Алексеевна", "+7 (925) 3329887", "Не найдено", "", 0, "", 1, "28.11 12:30"], ["28.11 14:00", "Саша", "Даниленко Юлия", "+7 (915) 2246221", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Зильберман Дина Яковлевна", "+7 (985) 1340105", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Иваненко Ксения", "+7 (968) 6556689", "Купил", "10 занятий (Д+М+П) (П)", 12270, "30.11 19:29", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Коваленко Елизавета Евгеньевна", "+7 (915) 4517572", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Кудринская Елизавета", "+7 (903) 1060920", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Лыкова Анастасия Константиновна", "+7 (906) 7000855", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Самойленко Валерия", "+7 (916) 5422035", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Слепухина Юлия Владимировна", "+7 (999) 9223279", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Слесарев Илья", "+7 (916) 4430900", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:00", "Саша", "Степанова Екатерина Дмитриевна", "+7 (977) 1150366", "Не найдено", "", 0, "", 1, "28.11 14:00"], ["28.11 14:30", "Саша", "Кравченко Марина Владимировна", "+7 (903) 0177972", "Купил", "5 занятий (П)", 6000, "01.12 21:03", 1, "28.11 14:30"], ["28.11 14:30", "Саша", "Пономаренко Анастасия Александровна", "+7 (978) 7723510", "Не найдено", "", 0, "", 1, "28.11 14:30"], ["28.11 14:30", "Саша", "Рябенко Анисия", "+7 (963) 6555050", "Не найдено", "", 0, "", 1, "28.11 14:30"], ["29.11 10:00", "Настя П", "Веряева Ксения", "+7 (999) 9613440", "Купил", "10 занятий (Д+М+П) (П)", 12720, "30.11 15:09", 1, "29.11 10:00"], ["29.11 10:00", "Настя П", "Митрошина Александра", "+7 (991) 2617389", "Не найдено", "", 0, "", 1, "29.11 10:00"], ["29.11 10:30", "Настя П", "Лицкевич Алина Анатольевна", "+7 (999) 3479395", "Не найдено", "", 0, "", 1, "29.11 10:30"], ["29.11 10:30", "Настя П", "Степаненко Сергей", "+7 (926) 1051683", "Не найдено", "", 0, "", 1, "29.11 10:30"], ["29.11 12:00", "Настя П", "Базанкова Инна Александровна", "+7 (906) 0582928", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Грициенко Полина", "+7 (977) 7128549", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Жиронкина Варвара", "+7 (910) 0896401", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Касымов Данил", "+7 (980) 4011716", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Орешкина Виктория", "+7 (903) 1820011", "Купил", "5 занятий (П)", 6000, "02.12 20:14", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Перепелкина Дарья", "+7 (910) 6330352", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Портнова Софья Алексеевна", "+7 (917) 5345115", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:00", "Настя П", "Федосеева Ольга", "+7 (964) 7012926", "Не найдено", "", 0, "", 1, "29.11 12:00"], ["29.11 12:30", "Настя П", "Дятлова Елизавета Юрьевна", "+7 (926) 6010641", "Не найдено", "", 0, "", 1, "29.11 12:30"], ["29.11 14:30", "Настя П", "Завьялова Анастасия", "+7 (983) 7212407", "Не найдено", "", 0, "", 1, "29.11 14:30"], ["29.11 14:30", "Настя П", "Клинова Анастасия Романовна", "+7 (961) 3494370", "Не найдено", "", 0, "", 1, "29.11 14:30"], ["29.11 14:30", "Настя П", "Кобзева Александра Николаевна", "+7 (964) 5741599", "Не найдено", "", 0, "", 1, "29.11 14:30"], ["29.11 14:30", "Настя П", "Маралина Арина", "+7 (909) 9488206", "Не найдено", "", 0, "", 1, "29.11 14:30"], ["29.11 14:30", "Настя П", "Мегаль Никита", "+7 (977) 6238646", "Не найдено", "", 0, "", 1, "29.11 14:30"], ["29.11 14:30", "Настя П", "Скворцова Мария Евгеньевна", "+7 (905) 5908105", "Не найдено", "", 0, "", 1, "29.11 14:30"], ["29.11 16:00", "Ника", "Пичугина Вероника", "+7 (960) 5360518", "Не найдено", "", 0, "", 1, "29.11 16:00"], ["29.11 16:00", "Ника", "Пробачай Роман Дмитриевич", "809081436827", "Не найдено", "", 0, "", 1, "29.11 16:00"], ["29.11 18:00", "Ника", "Кузнецова Ася", "+7 (985) 3611381", "Не найдено", "", 0, "", 1, "29.11 18:00"], ["29.11 18:00", "Ника", "Куржупова Яна Владимировна", "+7 (968) 6556799", "Не найдено", "", 0, "", 1, "29.11 18:00"], ["30.11 17:30", "Аня", "Кривошеина Анна Сергеевна", "+7 (950) 4424537", "Не найдено", "", 0, "", 1, "30.11 17:30"], ["30.11 19:00", "Аня", "Додонова Ангелина Александровна", "+7 (927) 1761776", "Купил", "20 занятий (П)", 39840, "01.12 11:26; 01.12 12:23", 1, "30.11 19:00"], ["30.11 19:00", "Аня", "Кузьмина Ксения Евгеньевна", "+7 (909) 5672671", "Не найдено", "", 0, "", 1, "30.11 19:00"], ["30.11 19:00", "Аня", "Лаис Олеся", "+7 (925) 4689971", "Не найдено", "", 0, "", 1, "30.11 19:00"], ["30.11 19:00", "Аня", "Финский Игорь", "+7 (916) 0168950", "Не найдено", "", 0, "", 1, "30.11 19:00"], ["30.11 19:00", "Аня", "Хайритдинова Ляйсан Рамилевна", "+7 (917) 0445170", "Не найдено", "", 0, "", 1, "30.11 19:00"], ["01.12 08:30", "Вика", "Каливод Дарья Григорьевна", "+7 (919) 9684575", "Не найдено", "", 0, "", 1, "01.12 08:30"], ["01.12 08:30", "Вика", "Масленникова Полина", "9859879998", "Не найдено", "", 0, "", 1, "01.12 08:30"], ["01.12 12:00", "Вика", "Романовская Илона", "+7 (991) 9818122", "Купил", "5 занятий (П)", 6000, "01.12 13:40", 1, "01.12 12:00"], ["01.12 18:30", "Лиза", "- Александра Ростиславовна", "+7 (916) 8391434", "Не найдено", "", 0, "", 1, "01.12 18:30"], ["01.12 18:30", "Лиза", "Мазур Вильгельмина", "+7 (953) 1484174", "Не найдено", "", 0, "", 1, "01.12 18:30"], ["01.12 19:00", "Лиза", "Домингес Лопес Олеся", "+7 (968) 8584850", "Не найдено", "", 0, "", 1, "01.12 19:00"], ["01.12 19:00", "Лиза", "Павленко Даша", "+7 (984) 1492430", "Купил", "5 занятий (П)", 6000, "01.12 20:39", 1, "01.12 19:00"], ["01.12 19:00", "Лиза", "Поторочина Наталья", "+7 (968) 5906282", "Не найдено", "", 0, "", 1, "01.12 19:00"], ["01.12 19:00", "Лиза", "Прусова Валерия Андреевна", "+7 (967) 2682373", "Не найдено", "", 0, "", 1, "01.12 19:00"], ["01.12 20:30", "Лиза", "Егорова Анастасия Евграфова", "+7 (995) 8839066", "Не найдено", "", 0, "", 1, "01.12 20:30"], ["01.12 20:30", "Лиза", "Киселева Анастасия Никитична", "+7 (922) 6168118", "Не найдено", "", 0, "", 1, "01.12 20:30"], ["01.12 20:30", "Лиза", "Макаренко Александра", "+7 (920) 2406111", "Не найдено", "", 0, "", 1, "01.12 20:30"], ["01.12 20:30", "Лиза", "Тищенко Мария Алексеевна", "+7 (931) 5344024", "Купил", "5 занятий (П)", 6000, "01.12 22:18", 1, "01.12 20:30"], ["02.12 14:00", "Ксюша", "Жидкова Анастасия Георгиевна", "+7 (910) 2085089", "Не найдено", "", 0, "", 1, "02.12 14:00"], ["02.12 14:00", "Ксюша", "Зверева Елена Александровна", "+7 (921) 0508261", "Не найдено", "", 0, "", 1, "02.12 14:00"], ["02.12 14:00", "Ксюша", "Инюшева Юлиана", "+7 (915) 1243300", "Не найдено", "", 0, "", 1, "02.12 14:00"], ["02.12 14:00", "Ксюша", "Кесаева Мария Денисовна", "+7 (916) 0949508", "Не найдено", "", 0, "", 1, "02.12 14:00"], ["02.12 14:00", "Ксюша", "Моисеева Алина Юрьевна", "+7 (928) 2060995", "Не найдено", "", 0, "", 1, "02.12 14:00"], ["02.12 18:30", "Аня", "Яшунина Полина", "+7 (903) 0175518", "Не найдено", "", 0, "", 1, "02.12 18:30"], ["02.12 19:00", "Аня", "Веберг Полина Владимировна", "+7 (950) 8081742", "Купил", "5 занятий (П)", 6000, "02.12 20:33", 1, "02.12 19:00"], ["02.12 19:00", "Аня", "Григорьева Яна", "+7 (981) 8811488", "Не найдено", "", 0, "", 1, "02.12 19:00"], ["02.12 19:00", "Аня", "Пахомова Екатерина", "+7 (999) 9006660", "Не найдено", "", 0, "", 1, "02.12 19:00"], ["02.12 19:00", "Аня", "Ситников Федор", "+7 (906) 7770539", "Купил", "5 занятий (Все студии) (П)", 7600, "02.12 20:35", 1, "02.12 19:00"], ["02.12 20:15", "Аня", "Каячева Ксения Леонидовна", "+7 (999) 1145395", "Купил", "10 занятий (П)", 11120, "02.12 21:58", 1, "02.12 20:15"], ["02.12 20:15", "Аня", "Коваленко Александра Константиновна", "+7 (925) 0323013", "Не найдено", "", 0, "", 1, "02.12 20:15"], ["02.12 20:30", "Аня", "Khuri Polina", "+7 (916) 6448302", "Не найдено", "", 0, "", 1, "02.12 20:30"], ["02.12 20:30", "Аня", "Рыбас София, 9182198720", "+7 (918) 2198720", "Не найдено", "", 0, "", 1, "02.12 20:30"], ["02.12 20:30", "Аня", "Умрихина Анна", "+7 (913) 4664343", "Не найдено", "", 0, "", 1, "02.12 20:30"], ["03.12 08:30", "Лиза", "Соловьева Александра Ильинична", "+7 (915) 4548657", "Не найдено", "", 0, "", 1, "03.12 08:30"], ["03.12 12:00", "Лиза", "Захарченко ульяна", "+7 (926) 0202255", "Не найдено", "", 0, "", 1, "03.12 12:00"], ["03.12 12:00", "Лиза", "Колычева Екатерина Максимовна", "+7 (923) 5660822", "Купил", "5 занятий (П)", 6000, "03.12 13:50", 1, "03.12 12:00"], ["03.12 12:00", "Лиза", "Хакимова Мэри Олеговна", "+7 (918) 1400670", "Не найдено", "", 0, "", 1, "03.12 12:00"], ["03.12 14:00", "Лиза", "Марнова Юлия Андреевна", "+7 (916) 6018560", "Не найдено", "", 0, "", 1, "03.12 14:00"], ["03.12 14:00", "Лиза", "Никитина Валерия", "+7 (906) 0144411", "Не найдено", "", 0, "", 1, "03.12 14:00"], ["03.12 14:00", "Лиза", "Старшова Татьяна", "+7 (964) 5604993", "Не найдено", "", 0, "", 1, "03.12 14:00"], ["03.12 17:00", "Вика", "Смирнова Наталия", "+7 (901) 7860657", "Не найдено", "", 0, "", 1, "03.12 17:00"], ["03.12 17:30", "Вика", "Егоров Кирилл Сергеевич", "+7 (916) 4678445", "Не найдено", "", 0, "", 1, "03.12 17:30"], ["03.12 17:30", "Вика", "Филюкова Марина Сергеевна", "+7 (918) 1690941", "Не найдено", "", 0, "", 1, "03.12 17:30"], ["03.12 18:30", "Вика", "Воликова Дарья Юрьевна", "+7 (916) 9284373", "Не найдено", "", 0, "", 1, "03.12 18:30"], ["03.12 18:30", "Вика", "Моралес Любовь", "+7 (985) 7555773", "Не найдено", "", 0, "", 1, "03.12 18:30"], ["03.12 19:00", "Вика", "Баранова Татьяна Сергеевна", "+7 (953) 1696349", "Не найдено", "", 0, "", 1, "03.12 19:00"], ["03.12 19:00", "Вика", "Войкова Анастасия", "+7 (977) 7604226", "Не найдено", "", 0, "", 1, "03.12 19:00"], ["03.12 19:00", "Вика", "Дуганова Юлия Николаевна", "+7 (964) 9956261", "Не найдено", "", 0, "", 1, "03.12 19:00"], ["03.12 19:00", "Вика", "Маловичко Ксения", "+7 (905) 7075500", "Не найдено", "", 0, "", 1, "03.12 19:00"], ["03.12 20:30", "Вика", "Галкина Виктория", "+7 (916) 6192990", "Не найдено", "", 0, "", 1, "03.12 20:30"], ["03.12 20:30", "Вика", "Егорова Ольга", "+7 (930) 7055558", "Купил", "5 занятий (П)", 6000, "03.12 22:10", 1, "03.12 20:30"], ["03.12 20:30", "Вика", "Лемешко Степан, +7 (965) 2558731", "+7 (981) 1435792", "Купил", "5 занятий (П)", 12000, "03.12 22:17", 1, "03.12 20:30"], ["03.12 20:30", "Вика", "Лягашкина Ксения", "+7 (915) 4117116", "Не найдено", "", 0, "", 1, "03.12 20:30"], ["03.12 20:30", "Вика", "Тушина Анфиса", "+7 (926) 4693083", "Купил", "5 занятий (П)", 6000, "03.12 22:08", 1, "03.12 20:30"], ["04.12 11:00", "Настя С", "Габатова Виктория", "+7 (925) 1280556", "Не найдено", "", 0, "", 1, "04.12 11:00"], ["04.12 11:00", "Настя С", "Нечаева Лина Алексеевна", "+7 (909) 6229135", "Не найдено", "", 0, "", 1, "04.12 11:00"], ["04.12 17:30", "Вика", "Донцова Таисия Андреевна", "+7 (910) 0835038", "Не найдено", "", 0, "", 1, "04.12 17:30"], ["04.12 17:30", "Вика", "Душулин Роман, +7 (903) 5021351", "+7 (919) 9900359", "Не найдено", "", 0, "", 1, "04.12 17:30"], ["04.12 17:30", "Вика", "Пряхина Анастасия Викторовна", "+7 (926) 1861659", "Не найдено", "", 0, "", 1, "04.12 17:30"], ["04.12 18:30", "Вика", "Ермакова Софья", "+7 (985) 8951219", "Не найдено", "", 0, "", 1, "04.12 18:30"], ["04.12 18:30", "Вика", "Сергиенко Соня", "+7 (903) 5033254", "Не найдено", "", 0, "", 1, "04.12 18:30"], ["04.12 18:30", "Вика", "Федорова Ульяна Ивановна", "+7 (903) 5657863", "Не найдено", "", 0, "", 1, "04.12 18:30"], ["05.12 10:30", "Ксюша", "Белопухова Анна", "+7 (968) 6662343", "Купил", "20 занятий (Д+М+П) (П)", 22880, "05.12 12:44", 1, "05.12 10:30"], ["05.12 10:30", "Ксюша", "Рагимова Ирина", "+7 (909) 6988102", "Не найдено", "", 0, "", 1, "05.12 10:30"], ["05.12 10:30", "Ксюша", "Тишунина Маша", "+7 (920) 5438605", "Не найдено", "", 0, "", 1, "05.12 10:30"], ["05.12 12:00", "Ксюша", "Богданова Ангелина", "+7 (965) 2200511", "Купил", "5 занятий (П)", 6000, "05.12 13:44", 1, "05.12 12:00"], ["05.12 12:00", "Ксюша", "Игонина Саша Евгеньевна", "+7 (925) 0387728", "Не найдено", "", 0, "", 1, "05.12 12:00"], ["05.12 12:00", "Ксюша", "Киселева Дарья Сергеевна", "+7 (905) 3933563", "Не найдено", "", 0, "", 1, "05.12 12:00"], ["05.12 12:00", "Ксюша", "Михалёва Аглая Александровна", "+7 (916) 7643907", "Не найдено", "", 0, "", 1, "05.12 12:00"], ["05.12 12:00", "Ксюша", "Хасаншина Айгуль", "+7 (902) 6912936", "Не найдено", "", 0, "", 1, "05.12 12:00"], ["05.12 12:30", "Ксюша", "Асмус Александрина Андреевна", "+7 (927) 1988864", "Не найдено", "", 0, "", 1, "05.12 12:30"], ["05.12 12:30", "Ксюша", "Облещук Александра Владимировна", "+7 (910) 2587982", "Не найдено", "", 0, "", 1, "05.12 12:30"], ["05.12 12:30", "Ксюша", "Сахарова Ася", "+7 (980) 2511648", "Не найдено", "", 0, "", 1, "05.12 12:30"], ["05.12 12:30", "Ксюша", "Томилов Максим Сергеевич", "+7 (919) 7746014", "Не найдено", "", 0, "", 1, "05.12 12:30"], ["05.12 14:00", "Ксюша", "Бойченко Сергей", "+7 (916) 6061991", "Не найдено", "", 0, "", 1, "05.12 14:00"], ["05.12 14:00", "Ксюша", "Бутанова Ирэн", "+7 (985) 4498505", "Не найдено", "", 0, "", 1, "05.12 14:00"], ["05.12 14:00", "Ксюша", "Джикаева Анна", "+7 (915) 3812011", "Не найдено", "", 0, "", 1, "05.12 14:00"], ["05.12 14:00", "Ксюша", "Красноборова Анжелина", "+7 (915) 4494508", "Не найдено", "", 0, "", 1, "05.12 14:00"], ["05.12 14:00", "Ксюша", "Федакова Софья", "+7 (926) 7982061", "Не найдено", "", 0, "", 1, "05.12 14:00"], ["05.12 14:30", "Ксюша", "Мелованова Валерия", "+7 (915) 2285660", "Купил", "5 занятий (П)", 6000, "05.12 16:23", 1, "05.12 14:30"], ["05.12 14:30", "Ксюша", "Орлова Наталья", "+7 (916) 6867169", "Не найдено", "", 0, "", 1, "05.12 14:30"], ["05.12 14:30", "Ксюша", "Тиджиева Евгения", "+7 (915) 1233034", "Купил", "5 занятий (П)", 6000, "05.12 16:22", 1, "05.12 14:30"], ["06.12 10:00", "Аня", "Karpukhina Aleksandra", "+7 (903) 9637575", "Не найдено", "", 0, "", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Герасимова Анастасия", "+7 (916) 7330357", "Купил", "20 занятий (Д+М+П) (П)", 22880, "06.12 11:41", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Каминская Анастасия", "+7 (963) 6513321", "Купил", "10 занятий (П)", 11120, "06.12 11:45", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Копач Анна", "+7 (967) 0712808", "Не найдено", "", 0, "", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Павлова Виктория Викторовна", "+7 (999) 7891069", "Не найдено", "", 0, "", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Павлова Марина", "+7 (922) 6116573", "Не найдено", "", 0, "", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Тянтов Вячеслав", "+7 (926) 5577197", "Не найдено", "", 0, "", 1, "06.12 10:00"], ["06.12 10:00", "Аня", "Шершнева Екатерина Игоревна", "+7 (925) 1073993", "Не найдено", "", 0, "", 1, "06.12 10:00"], ["06.12 12:00", "Аня", "Минаева Екатерина", "+7 (903) 6290785", "Не найдено", "", 0, "", 1, "06.12 12:00"], ["06.12 12:30", "Аня", "Жарковская Мария", "+7 (915) 0135066", "Купил", "5 занятий (П)", 6000, "06.12 14:16", 1, "06.12 12:30"], ["06.12 12:30", "Аня", "Казакова Дарья", "+7 (985) 2828454", "Не найдено", "", 0, "", 1, "06.12 12:30"], ["06.12 12:30", "Аня", "Ламскова Полина Владимировна", "+7 (916) 9446961", "Не найдено", "", 0, "", 1, "06.12 12:30"], ["06.12 14:00", "Аня", "Ефанова Алиса", "+7 (985) 1601927", "Купил", "5 занятий (Д+М+П) (П)", 6880, "06.12 16:12", 1, "06.12 14:00"], ["06.12 14:00", "Аня", "Косарева Мария", "+7 (922) 2185516", "Не найдено", "", 0, "", 1, "06.12 14:00"], ["06.12 14:00", "Аня", "Мальцева Ангелина", "+7 (903) 8761474", "Не найдено", "", 0, "", 1, "06.12 14:00"], ["06.12 14:00", "Аня", "Панов Александр", "+7 (916) 3322192", "Не найдено", "", 0, "", 1, "06.12 14:00"], ["06.12 14:00", "Аня", "Серов Назар", "+7 (915) 3202122", "Не найдено", "", 0, "", 1, "06.12 14:00"], ["06.12 14:00", "Аня", "Фролова Ирина Сергеевна", "+7 (906) 7383432", "Не найдено", "", 0, "", 1, "06.12 14:00"], ["06.12 14:00", "Аня", "Храпалева Виктория", "+7 (967) 0081887", "Не найдено", "", 0, "", 1, "06.12 14:00"], ["06.12 14:30", "Аня", "Головлева Екатерина Андреевна", "+7 (980) 6321653", "Не найдено", "", 0, "", 1, "06.12 14:30"], ["06.12 14:30", "Аня", "Ткаченко Анна Олеговна", "+7 (968) 9918199", "Не найдено", "", 0, "", 1, "06.12 14:30"], ["06.12 14:30", "Аня", "Шибаевa Елизавета", "+7 (927) 0503620", "Не найдено", "", 0, "", 1, "06.12 14:30"], ["06.12 14:30", "Аня", "Ясакова Евгения", "+7 (916) 4556152", "Не найдено", "", 0, "", 1, "06.12 14:30"], ["06.12 16:00", "Настя С", "Абакумова Ольга", "+7 (996) 2754236", "Не найдено", "", 0, "", 1, "06.12 16:00"], ["06.12 16:00", "Настя С", "Бабаев Артем", "+7 (993) 2271860", "Не найдено", "", 0, "", 1, "06.12 16:00"], ["06.12 16:00", "Настя С", "Коротаева Валерия", "+7 (999) 8764697", "Не найдено", "", 0, "", 1, "06.12 16:00"], ["06.12 16:00", "Настя С", "Мамедова Рамила Айданизовна, +7 (916) 7257071", "+7 (926) 7257071", "Не найдено", "", 0, "", 1, "06.12 16:00"], ["06.12 16:00", "Настя С", "Мельбард Егор, +7 (916) 6643444", "+7 (916) 8592396", "Не найдено", "", 0, "", 1, "06.12 16:00"], ["06.12 16:00", "Настя С", "Отвиновская Дарья", "+7 (916) 0203030", "Не найдено", "", 0, "", 1, "06.12 16:00"], ["06.12 18:00", "Настя С", "Голосова Альбина Андреева", "+7 (926) 2687577", "Не найдено", "", 0, "", 1, "06.12 18:00"], ["06.12 18:00", "Настя С", "Гущина Дарья", "+7 (916) 6350078", "Не найдено", "", 0, "", 1, "06.12 18:00"]];const S=[["26.11", "Настя П", "Лиза", 2, 7, 9], ["27.11", "Саша", "Ксюша", 1, 5, 6], ["28.11", "Саша", "Не указан", 19, 0, 19], ["29.11", "Настя П", "Ника", 19, 4, 23], ["30.11", "Ксюша", "Аня", 0, 6, 6], ["01.12", "Вика", "Лиза", 3, 10, 13], ["02.12", "Ксюша", "Аня", 5, 10, 15], ["03.12", "Лиза", "Вика", 7, 15, 22], ["04.12", "Настя С", "Вика", 2, 6, 8], ["05.12", "Ксюша", "Лиза", 20, 0, 20], ["06.12", "Аня", "Настя С", 23, 8, 31]];let period=2,section='sales',view='weeks',aw=2;const W=D.weeks,L=['26–29 ноя','30 ноя–6 дек'],C=['#5c6937','#f0803b','#cae7fb','#9b89c4'];const $=id=>document.getElementById(id),sum=a=>a.reduce((x,y)=>x+y,0),fmt=x=>x==null?'—':Number(x).toLocaleString('ru-RU',{maximumFractionDigits:0}),rub=x=>x==null?'—':fmt(x)+' ₽',esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const put=(id,v)=>{if($(id))$(id).textContent=v};const rows=(id,a)=>{if($(id))$(id).innerHTML=a.map(r=>'<tr>'+r.map((v,i)=>`<td class="${i?'r':''}">${esc(v)}</td>`).join('')+'</tr>').join('')};const table=(h,a)=>'<div class="twrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';const panel=(h,b)=>`<div class="panel"><h3>${h}</h3>${b}</div>`;let charts={};function chart(id,labels,sets,type='bar',stacked=false){let el=$(id);if(!el)return;if(charts[id])charts[id].destroy();if(!window.Chart){el.parentElement.insertAdjacentHTML('beforeend','<p>Для графика необходимо подключение к интернету.</p>');return;}charts[id]=new Chart(el,{type,data:{labels,datasets:sets.map((s,i)=>({label:s[0],data:s[1],backgroundColor:type==='doughnut'?C:C[i%4],borderColor:C[i%4],borderRadius:4}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true},tooltip:{enabled:true}},scales:type==='doughnut'?{}:{x:{stacked},y:{beginAtZero:true,stacked}}}})}
+const svc=w=>w.cats.find(c=>c.name==='Пакеты услуг')?.v||0,goods=w=>w.cats.find(c=>c.name==='Товары')?.v||0,vis=w=>sum(Object.values(w.days).map(x=>x[0])),trial=w=>sum(Object.values(w.days).map(x=>x[1]+x[2]));const shifts=[{'Васильева Александра':2,'Плотникова Анастасия':2,'Захарова Ксения':1,'Лоскутова Елизавета':1,'Антропова Вероника':1},{'Кормилицына Анна':3,'Сидякина Виктория Алексеевна':3,'Захарова Ксения':3,'Лоскутова Елизавета':3,'Солодовникова Анастасия':2}];
+const TIME=[[[144213.85, 64475.5, 39690, 0], [500, 2000, 0, 12253.5]], [[149760, 233180, 187168, 0], [3890, 22494.0, 18482.25, 580.5]]];
+const FULL={'Настя П':'Плотникова Анастасия','Лиза':'Лоскутова Елизавета','Саша':'Васильева Александра','Ксюша':'Захарова Ксения','Ника':'Антропова Вероника','Аня':'Кормилицына Анна','Вика':'Сидякина Виктория Алексеевна','Настя С':'Солодовникова Анастасия'};
+function shiftParts(n,ai){let x=[0,0];for(let i of ai)for(let r of pickS(i)){if(FULL[r[1]]===n)x[0]++;if(FULL[r[2]]===n)x[1]++}return x}
+function firstName(n){return /API/.test(n)?'Онлайн · API':n}
+function switchVisitView(m,v,b){view=v;refresh()}
+function refresh(){document.querySelectorAll('.mbtn').forEach((b,i)=>b.classList.toggle('active',i===period));document.querySelectorAll('.sbtn').forEach((b,i)=>b.classList.toggle('active',['sales','visits','admins','pre','guests'][i]===section));document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('active',x.id==='py-sec-'+section));let ix=period===2?[0,1]:[period],ww=ix.map(i=>W[i]),labels=ix.map(i=>L[i]);document.querySelectorAll('.eyebrow').forEach(x=>x.textContent='Пятницкая · '+(period===2?'26 ноября – 6 декабря':period===0?'26–29 ноября':'30 ноября – 6 декабря')+' · 2026');
+if(section==='sales'){put('pys-total',rub(sum(ww.map(w=>w.total))));put('pys-abon',rub(sum(ww.map(svc))));put('pys-tovar',rub(sum(ww.map(goods))));chart('chartPyWeekly',labels,[['Услуги',ww.map(svc)],['Товары',ww.map(goods)]]);let acc=0;rows('pyWeekTable',ww.map((w,i)=>[labels[i],rub(svc(w)),rub(goods(w)),rub(w.total),rub(acc+=w.total),vis(w)]));let names=[...new Set(W.flatMap(w=>w.cats.filter(c=>c.name==='Пакеты услуг').flatMap(c=>c.items.map(x=>x[0]))))];let catRows=names.map(n=>{let a=W.map(w=>sum(w.cats.filter(c=>c.name==='Пакеты услуг').flatMap(c=>c.items.filter(x=>x[0]===n).map(x=>x[2]))));return [n,...a.map(rub),rub(sum(a))]});for(let n of ['Товары','Подарочные сертификаты']){let a=W.map(w=>sum(w.cats.filter(c=>c.name===n).map(c=>c.v)));catRows.push([n,...a.map(rub),rub(sum(a))])}rows('pyCatsTableBody',catRows);for(let [j,id] of ['chartPyAbonCats','chartPyTovarCats'].entries()){chart(id,labels,(j?['Выходные','Вечер','Утро','Время не уточнено']:['Выходные','Вечер','Утро']).map((n,k)=>[n,ix.map(i=>TIME[i][j][k])]),'bar',true)}}
+if(section==='visits'){let v=sum(ww.map(vis)),t=sum(ww.map(trial)),f=sum(ww.map(w=>w.first.length));put('pyv-total',v);put('pyv-first-month',t);put('pyv-first-sold',f);put('pyv-conv',fmt(100*f/t)+'%');let og=pickG(period),ob=og.filter(x=>x[4]==='Купил').length;put('pyv-opening-sold',ob);put('pyv-opening-conv',og.length?(100*ob/og.length).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'—');put('pyv-opening-sub',ob+' из '+og.length+' гостей · '+(period===1?'по именной сверке':'неполная сверка первой недели')+'; скидка отдельно не подтверждена, возможно пересечение с First');let a=view==='weeks'?ww.map((w,i)=>[labels[i],vis(w)]):view==='days'?ww.flatMap(w=>Object.entries(w.days).map(([k,x])=>[k,x[0]])):Array.from({length:24},(_,i)=>[i+':00',sum(ww.map(w=>w.hours[i]||0))]);chart('chartPyVisits',a.map(x=>x[0]),[['Посещения',a.map(x=>x[1])]]);rows('pyVisitTable',ww.map((w,i)=>[labels[i],vis(w),'—',trial(w),fmt(100*trial(w)/vis(w))+'%']));chart('chartPyTrialWeeks',labels,[['Первые посещения',ww.map(trial)],['First',ww.map(w=>w.first.length)]]);let types=[...new Set(ww.flatMap(w=>w.first.map(x=>x[1])))];chart('chartPyTrialPie2',types,[['First',types.map(t=>ww.flatMap(w=>w.first).filter(x=>x[1]===t).length)]],'doughnut')}
+if(section==='admins'){ $('pyAdminWeekTabs').innerHTML=[...L,'Обе недели'].map((l,i)=>`<button class="wtab ${aw===i?'active':''}" onclick="aw=${i};refresh()">${l}</button>`).join('');let ai=aw===2?[0,1]:[aw],m={};for(let i of ai){for(let [n,a,b] of W[i].admins){if(/API|Mobifitness|CRM/.test(n))continue;let r=m[n]??=[0,0,0];r[0]+=a;r[1]+=b;}for(let [n,s] of Object.entries(shifts[i]))(m[n]??=[0,0,0])[2]+=s}let a=Object.entries(m).sort((a,b)=>sum(b[1].slice(0,2))-sum(a[1].slice(0,2)));let total=sum(a.map(x=>x[1][0]+x[1][1]));put('pya-total',rub(total));put('pya-abon',rub(sum(a.map(x=>x[1][0]))));put('pya-tovar',rub(sum(a.map(x=>x[1][1]))));put('pya-avg',rub(total/sum(a.map(x=>x[1][2]))));put('pya-leader',a[0]?.[0]);let ff=ai.flatMap(i=>W[i].first),guestCounts=new Map();for(const guest of pickG(aw)){const n=FULL[guest[1]]||guest[1];guestCounts.set(n,(guestCounts.get(n)||0)+1)}let adminRows=a.map(([n,[s,g,c]],i)=>{let [am,pm]=shiftParts(n,ai),f=ff.filter(x=>x[0]===n);return [i+1,n,rub(s),rub(g),rub(s+g),am,pm,c,guestCounts.get(n)||0,c?rub((s+g)/c):'—',f.length,rub(sum(f.map(x=>x[2])))]});let totalSh=sum(a.map(x=>x[1][2])),personalFirst=ff.filter(x=>a.some(y=>y[0]===x[0]));adminRows.push(['','Итого',rub(sum(a.map(x=>x[1][0]))),rub(sum(a.map(x=>x[1][1]))),rub(total),sum(a.map(x=>shiftParts(x[0],ai)[0])),sum(a.map(x=>shiftParts(x[0],ai)[1])),totalSh,sum(a.map(x=>guestCounts.get(x[0])||0)),totalSh?rub(total/totalSh):'—',personalFirst.length,rub(sum(personalFirst.map(x=>x[2])))]);rows('pyAdminTable',adminRows);$('pyAdminTable').lastElementChild.classList.add('tfoot');chart('chartPyAdmins',a.map(x=>x[0]),[['Услуги',a.map(x=>x[1][0])],['Товары',a.map(x=>x[1][1])]]);let f=ai.flatMap(i=>W[i].first),fn=[...new Set(f.map(x=>x[0]))];put('pya-new',f.length);let ft=sum(f.map(x=>x[2]));put('pya-new-rub',rub(ft)+' · включая онлайн');put('pya-new-avg',f.length?rub(ft/f.length):'—');chart('chartPyNewbies',fn.map(firstName),[['First, шт.',fn.map(n=>f.filter(x=>x[0]===n).length)]],'doughnut');$('pyNewbiesLegend').innerHTML=table(['Продавец','First, шт.','Оплаты'],fn.map(n=>{let q=f.filter(x=>x[0]===n);return [firstName(n),q.length,rub(sum(q.map(x=>x[2])))]}));$('pyNewbiesTypes').style.display='block';$('pyNewbiesTypes').innerHTML=table(['Абонемент','Количество','Оплаты'],[...new Set(f.map(x=>x[1]))].map(t=>{let q=f.filter(x=>x[1]===t);return [t,q.length,rub(sum(q.map(x=>x[2])))]}));renderTrialAdmin(aw);renderGoodsCats(ai)}
+if(section==='pre')$('prebody').innerHTML=panel('Предпродажи · '+rub(D.pre.total[1]),table(['Месяц','Количество','Оплаты'],D.pre.months.map(x=>[x[0],x[1],rub(x[2])])))+panel('По неделям',table(['Неделя','Количество','Оплаты'],D.pre.weeks.map(x=>[x[0],x[1],rub(x[2])])))+panel('По абонементам',table(['Абонемент','Количество','Оплаты'],D.pre.products.map(x=>[x[0],x[1],rub(x[2])])));
+if(section==='guests')renderGuests(period);}
+function pickS(i){return S.filter((x,j)=>i===2||(i===0?j<4:j>=4))}
+function pickG(i){return G.filter(x=>i===2||(i===0?['26.11','27.11','28.11','29.11'].includes(x[0].slice(0,5)):!['26.11','27.11','28.11','29.11'].includes(x[0].slice(0,5))))}
+function trialStats(i){let m={};for(let [d,a,b,u,v,k] of pickS(i)){for(let [n,c] of [[a,u],[b,v]]){let r=m[n]??={vis:0,sh:0,g:[]};r.vis+=c;if(n!=='Не указан')r.sh++}}for(let g of pickG(i))(m[g[1]]??={vis:0,sh:0,g:[]}).g.push(g);return Object.entries(m).filter(([n,r])=>r.sh||r.vis||r.g.length).sort((a,b)=>b[1].vis-a[1].vis)}
+function trialRows(i){let stats=trialStats(i);let row=(n,r)=>{let b=r.g.filter(x=>x[4]==='Купил');return [n,r.sh,r.g.length,b.length,r.g.length?(100*b.length/r.g.length).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'—',rub(sum(b.map(x=>x[6])))]};let all={sh:sum(stats.map(x=>x[1].sh)),vis:sum(stats.map(x=>x[1].vis)),g:pickG(i)};return [...stats.map(([n,r])=>row(n,r)),row('Итого',all)]}
+const trialHeads=['Администратор','Смены','Пробные гости','Купили после','Конверсия после','Сумма в рублях'];
+const trialNote='Источники: именные посещения 26–29.11 и 30.11–06.12; продажи с телефонами 30.11–06.12. Оплаты — с учётом возвратов. Каждый пробный гость учитывается один раз, по первой пробной смене за весь период. Конверсия — покупки после пробного / пробные гости. 26–29.11 продажи без телефонов, поэтому подтверждённая конверсия первой недели неполная. Граница смен 15:30 ежедневно, помощники исключены. 28.11 вечером администратор не указан.';
+function shiftTable(i){return table(['Дата','Утро · админ','Пробных','Вечер · админ','Пробных','Итого'],pickS(i).map(([d,a,b,u,v])=>[d,a,u,b,v,u+v]))}
+function renderTrialAdmin(i){rows('pyFirstDayTable',trialRows(i));$('pyFirstDayLabel').textContent=trialNote;$('trialGuestLink').onclick=()=>{period=i;section='guests';refresh()}}
+function renderGuests(i){let g=pickG(i);$('guestbody').innerHTML=panel('Конверсия пробных гостей по администраторам','<p class="panel-sub">'+trialNote+'</p>'+table(trialHeads,trialRows(i)))+panel('Именной список гостей','<p class="panel-sub">'+g.length+' уникальных гостей. Только для внутреннего пользования.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><select id="ga" onchange="filterGuests()"><option value="">Все администраторы</option>'+[...new Set(g.map(x=>x[1]))].map(n=>`<option>${esc(n)}</option>`).join('')+'</select><select id="gs" onchange="filterGuests()"><option value="">Все статусы</option><option>Купил</option><option>До пробного</option><option>Не найдено</option></select></div><div id="gt"></div>');filterGuests()}
+function filterGuests(){let a=$('ga').value,s=$('gs').value;$('gt').innerHTML=table(['Первое пробное','Администратор','Гость','Телефон','Статус','Абонемент','Оплата','Дата покупки','Все пробные'],pickG(period).filter(x=>(!a||x[1]===a)&&(!s||x[4]===s)).map(x=>[...x.slice(0,6),x[4]!=='Не найдено'?rub(x[6]):'—',x[7],x[9]]))}
+
+const GOODS_DETAIL=[[["Антропова Вероника", "Еда и напитки", "YS5 RAW TO GO батончик", 190], ["Антропова Вероника", "Еда и напитки", "YS5 RAW TO GO печенье песочные шарики", 1400], ["Васильева Александра", "Сертификаты", "Сертификат на сумму (Пятницкая)", 5000], ["Васильева Александра", "Аксессуары", "YS5 SILK LOVERS резинка для волос", 750], ["Васильева Александра", "Для дома", "YS5 ТЕРМАЛЬНЫЙ ИСТОЧНИК свеча", 1790], ["Захарова Ксения", "Одежда", "YS5 носки ручной работы", 2100], ["Лоскутова Елизавета", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 2000], ["Лоскутова Елизавета", "Еда и напитки", "YS5 RAW TO GO зефир", 130], ["Плотникова Анастасия", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 500], ["Плотникова Анастасия", "Для дома", "YS5 CONCRETE KINGDOM свеча будда", 1590], ["Плотникова Анастасия", "Еда и напитки", "YS5 IKI кокосовая вода (чз)", 161.5], ["Плотникова Анастасия", "Мерч Yoga Space", "YS5 МЕРЧ футболка", 3700], ["Чернова Екатерина", "Еда и напитки", "YS5 RAW TO GO зефир", 144.5], ["Чернова Екатерина", "Мерч Yoga Space", "YS5 МЕРЧ носки", 297.5]], [["Кормилицына Анна", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 8000], ["Кормилицына Анна", "Еда и напитки", "YS5 RAW TO GO батончик", 161.5], ["Кормилицына Анна", "Еда и напитки", "YS5 RAW TO GO пончик", 530], ["Кормилицына Анна", "Еда и напитки", "YS5 RAW TO GO зефир", 170], ["Кормилицына Анна", "Еда и напитки", "YS5 IKI кокосовая вода (чз)", 161.5], ["Кормилицына Анна", "Для дома", "YS5 FLAME благовония", 895], ["Кормилицына Анна", "Для дома", "YS5 THE FONCE набор конусных свечей", 1350], ["Кормилицына Анна", "Ковры", "YS5 POSA коврик для йоги nonslip ultima 3.5 mm", 8400], ["Кормилицына Анна", "Мерч Yoga Space", "YS5 МЕРЧ лонгслив", 4000], ["Солодовникова Анастасия", "Еда и напитки", "YS5 RAW TO GO пончик", 701], ["Солодовникова Анастасия", "Еда и напитки", "YS5 RAW TO GO батончик", 380], ["Солодовникова Анастасия", "Для дома", "YS5 THE FONCE набор конусных свечей", 2295], ["Солодовникова Анастасия", "Для дома", "YS5 THE FONCE подсвечник", 467.5], ["Солодовникова Анастасия", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 1000], ["Лоскутова Елизавета", "Еда и напитки", "YS5 RAW TO GO бисквит", 225.25], ["Лоскутова Елизавета", "Еда и напитки", "YS5 RAW TO GO зефир", 144.5], ["Лоскутова Елизавета", "Еда и напитки", "YS5 FOCO кокосовая вода", 200], ["Лоскутова Елизавета", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 500], ["Лоскутова Елизавета", "Аксессуары", "YS5 SILK LOVERS резинка для волос", 750], ["Лоскутова Елизавета", "Ковры", "YS5 POSA коврик для йоги nonslip ultima 3.5 mm", 8400], ["Лоскутова Елизавета", "Мерч Yoga Space", "YS5 МЕРЧ лонгслив", 4000], ["Лоскутова Елизавета", "Одежда", "YS5 ГЕРБАРИЙ носки", 500], ["Сидякина Виктория Алексеевна", "Еда и напитки", "YS5 RAW TO GO зефир", 289], ["Сидякина Виктория Алексеевна", "Еда и напитки", "YS5 RAW TO GO батончик", 161.5], ["Сидякина Виктория Алексеевна", "Еда и напитки", "YS5 RAW TO GO бисквит", 265], ["Сидякина Виктория Алексеевна", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 500], ["Захарова Ксения", "Аренда ячейки", "YS5 аренда ячейки (30 дней)", 500]]];
+const GOOD_COLORS={'Сертификаты':'#aeb49c','Одежда':'#5c6937','Для дома':'#f0803b','Еда и напитки':'#e6c576','Ковры':'#927468','Аксессуары':'#9eb8c9','Мерч Yoga Space':'#879770','Аренда ячейки':'#9b89c4'};
+function renderGoodsCats(ix){
+ const m=new Map();for(const i of ix)for(const [n,c,p,v] of GOODS_DETAIL[i]){const k=JSON.stringify([n,c,p]);m.set(k,(m.get(k)||0)+v)}
+ const a=[...m].map(([k,v])=>[...JSON.parse(k),v]); const total=n=>sum(a.filter(x=>x[0]===n).map(x=>x[3]));
+ const names=[...new Set(a.map(x=>x[0]))].sort((a,b)=>total(b)-total(a)); const cats=Object.keys(GOOD_COLORS).filter(c=>a.some(x=>x[1]===c));
+ $('pyTovarCatsLabel').textContent=ix.map(i=>L[i]).join(' · ')+' · Оплаты с учётом возвратов · '+rub(sum(a.map(x=>x[3])));
+ $('pyGoodsLegend').innerHTML=cats.map(c=>`<div class="leg"><div class="leg-dot" style="background:${GOOD_COLORS[c]}"></div>${esc(c)}</div>`).join('');
+ const id='chartPyGoodsCats';if(charts[id])charts[id].destroy();
+ if(window.Chart){charts[id]=new Chart($(id),{type:'bar',data:{labels:names.map(n=>n.split(' ').slice(0,2).join(' ')),datasets:cats.map(c=>({label:c,backgroundColor:GOOD_COLORS[c],borderRadius:3,data:names.map(n=>sum(a.filter(x=>x[0]===n&&x[1]===c).map(x=>x[3])))}))},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{callback:v=>v>=1000?(v/1000).toLocaleString('ru-RU')+' тыс.':v}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+rub(c.parsed.y)}}}}})}
+ const top=a.filter(x=>x[3]>0).sort((a,b)=>b[3]-a[3]).slice(0,15); $('pyTovarCatsBody').innerHTML='<p class="panel-sub" style="font-weight:600;text-transform:uppercase;padding-left:0;margin-bottom:10px">Топ 15 позиций по оплатам</p>'+table(['#','Позиция','Категория','Администратор','Сумма'],top.map(([n,c,p,v],i)=>[i+1,p,c,n,rub(v)]))+'<p class="panel-sub" style="margin:12px 0 0;padding-left:0">Медведева исключена из персональной статистики. Сертификаты показаны отдельной категорией.</p>';
+}
+
+refresh();
+</script></body></html>
